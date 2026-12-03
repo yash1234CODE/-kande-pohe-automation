@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  OPTIONAL: separate login checks (empty fields, wrong password, unregistered number).
+  Each check uses its own fresh browser. Run only when you want them:
+  right-click this file > Run As > TestNG Suite
+-->
+<suite name="KandePohe-Login-Checks" verbose="1">
+  <listeners>
+    <listener class-name="com.kandepohe.listeners.TestListener"/>
+  </listeners>
+  <test name="Login checks">
+    <classes>
+      <class name="com.kandepohe.tests.LoginTest"/>
+    </classes>
+  </test>
+</suite>

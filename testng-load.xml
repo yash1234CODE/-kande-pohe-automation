@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="KandePohe-LoadTest" verbose="1">
+  <test name="LoadTest">
+    <classes>
+      <class name="com.kandepohe.api.LoadTest"/>
+    </classes>
+  </test>
+</suite>

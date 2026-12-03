@@ -1,0 +1,25 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  MAIN FLOW: one browser, login once, go to the search page, run all search tests, close.
+  After the search tests, ProfileInboxTest starts from /search again and checks header profile button -> My Profile -> Inbox.
+  If anything on the search page fails, DashboardTest then opens a new logged-in browser and checks
+  the dashboard page. If the search page passes, DashboardTest is skipped
+  (set dashboard.always=true in config.properties to run it every time).
+  (The separate negative login checks are in testng-login-checks.xml and do NOT run here.)
+-->
+<suite name="KandePohe-Login-To-Search-Flow" verbose="1">
+  <listeners>
+    <listener class-name="com.kandepohe.listeners.TestListener"/>
+  </listeners>
+  <test name="Login and Search" preserve-order="true">
+    <classes>
+      <class name="com.kandepohe.tests.SearchTest"/>
+      <class name="com.kandepohe.tests.SearchValueTests"/>
+      <class name="com.kandepohe.tests.ProfileInboxTest"/>
+      <class name="com.kandepohe.tests.ShortlistedTest"/>
+      <class name="com.kandepohe.tests.SettingsTest"/>
+      <class name="com.kandepohe.tests.MyProfileTest"/>
+      <class name="com.kandepohe.tests.DashboardTest"/>
+    </classes>
+  </test>
+</suite>

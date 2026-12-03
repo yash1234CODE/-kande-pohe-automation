@@ -1,0 +1,9 @@
+target/
+test-reports/
+.settings/
+.classpath
+.project
+.env
+src/main/resources/config.properties
+**/load-users.csv
+*.log
